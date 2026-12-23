@@ -2,6 +2,7 @@
 #include "level.h"
 #include "Sonic.h"
 #include "sa2_2p_api.h"
+#include "sadx_link.h"
 
 HelperFunctions HelperFunctionsGlobal;
 
@@ -15,8 +16,21 @@ static std::string stage14Folder;
 static bool registeredWith2P = false;
 static bool checkedStandalone = false;
 
-static void __cdecl Activate2P(void*) { SpeedHighway_Apply(); }
+static void __cdecl Activate2P(void*) { g_shKnuckles = false; SpeedHighway_Apply(); }
 static void __cdecl Deactivate2P(void*) { SpeedHighway_Revert(); }
+// Knuckles' Speed Highway: SADX's act 2 with his SET and hunt (sadx_link.cpp).
+static void __cdecl ActivateKnuckles(void*)
+{
+	g_shKnuckles = true;
+	SHKnuckles_Apply();
+	SpeedHighway_Apply();
+}
+static void __cdecl DeactivateKnuckles(void*)
+{
+	SpeedHighway_Revert();
+	SHKnuckles_Revert();
+	g_shKnuckles = false;
+}
 
 extern "C"
 {
@@ -59,6 +73,22 @@ extern "C"
 			d.rankRequirements[1][k] = m2[k];
 		}
 		registeredWith2P = api->AddStage(&d) != 0;
+
+		// Knuckles' Speed Highway (SADX: act 2 only, find the three Master
+		// Emerald pieces): 1P only, from the Custom page. Mission 1: the hunt
+		// (the third piece clears it).
+		SA2TP_StageDesc k = d;
+		k.id = "Sora.SpeedHighway.Knuckles";
+		k.name = "Speed Highway (Knuckles)";
+		k.modes = 0;
+		k.activate = ActivateKnuckles;
+		k.deactivate = DeactivateKnuckles;
+		k.startPosition = SpeedHighway_KnucklesStartPos();
+		k.character = Characters_Knuckles;
+		k.missions = 1;
+		for (int k2 = 0; k2 < 4; ++k2)
+			k.rankRequirements[1][k2] = 0;
+		api->AddStage(&k);
 	}
 
 	__declspec(dllexport) void Init(const char* path, const HelperFunctions& helperFunctions)
@@ -100,6 +130,7 @@ extern "C"
 		//	MainCharObj1[0]->Position = { 2484.12, -2001.165, 3773.63 };
 		}
 
+		SH_OnFrame();
 		FreeCam();
 	}
 

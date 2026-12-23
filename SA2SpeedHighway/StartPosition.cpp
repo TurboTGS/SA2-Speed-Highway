@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "startpos.h"
+#include "sadx_link.h"
 
 StartPositionSADX SADXStartArray[] = {
 	{ LevelIDs_EmeraldCoast, 0, { -9, 16, 4 }, 0x6000 },
@@ -91,6 +92,8 @@ void SetLevelPosAndRot(int playerID) {
 			break;
 		}
 	}
+	if (SH_KnucklesStart(&pos, &rot) && playerID > 0)
+		pos.x += 10;
 
 	if (!CheckpointXBits()) {
 		MovePlayersToStartPos(pos, rot);

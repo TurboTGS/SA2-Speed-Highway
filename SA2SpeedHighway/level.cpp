@@ -1,4 +1,5 @@
 #include "pch.h"
+#include "sadx_link.h"
 #include "level.h"
 #include "act.h"
 #include "objects.h"
@@ -228,17 +229,17 @@ void LoadSHAct(int act)
 	{
 	case 0:
 		LoadLandManager_(Act1LandInfo->getlandtable());
-		LoadLevelLayout(&SpeedHighwayObjListH, "speed-highway0-set-s.bin", "SET0048_2P_U.bin");
+		LoadLevelLayout(SH_ObjectList(), SH_SetFile(0), "SET0048_2P_U.bin");
 		LoadLevelMusic((char*)"highway1.adx");
 		LoadStagePaths(PathList_SpeedHighway0);
 		break;
 	case 1:
 		LoadLandManager_(Act2LandInfo->getlandtable());
-		LoadLevelLayout(&SpeedHighwayObjListH, "speed-highway1-set-s.bin", "SET0048_2P_U.bin");
+		LoadLevelLayout(SH_ObjectList(), SH_SetFile(1), "SET0048_2P_U.bin");
 		break;
 	case 2:
 		LoadLandManager_(Act3LandInfo->getlandtable());
-		LoadLevelLayout(&SpeedHighwayObjListH, "speed-highway2-set-s.bin", "SET0048_2P_U.bin");
+		LoadLevelLayout(SH_ObjectList(), SH_SetFile(2), "SET0048_2P_U.bin");
 		LoadLevelMusic((char*)"highway3.adx");
 		break;
 	}
@@ -252,6 +253,7 @@ void LoadSHAct(int act)
 			SetLevelPosAndRot(i);
 	}
 
+	SH_StartActTasks(act); // SADX's act tasks (Knuckles' hunt)
 	return;
 }
 
@@ -265,6 +267,7 @@ static void __cdecl SpeedHighway_Free()
 	FreeLandTableInfo(&Act2LandInfo);
 	FreeLandTableInfo(&Act3LandInfo);
 
+	SH_FreePortTextures();
 	FreeModelBG_SH();
 	FreeModelsSH();
 	FreeDZModels();
@@ -304,8 +307,8 @@ static void __cdecl SpeedHighway_Init()
 	ChaosDriveFuncs[2] = (void*)0x6BC450;
 	ChaosDriveFuncs[3] = (void*)0x6BC4A0;
 
-	// Get starting act
-	CurrentAct = 0;
+	// Get starting act: Knuckles plays SADX's act 2 only
+	CurrentAct = g_shKnuckles ? 2 : 0;
 
 	CurrentSADXLevel = LevelIDs_SpeedHighway;
 	LoadGreenForestCharAnims(); //used for helico grab animation
@@ -318,6 +321,7 @@ static void __cdecl SpeedHighway_Init()
 	LoadModelBG_SH();
 	LoadModelsSH();
 	LoadTexPacks((TexPackInfo*)0x109E810, (NJS_TEXLIST***)0x109E748);
+	SH_LoadPortTextures();
 
 	ObjectMaster* bg = AllocateObjectMaster(BgExec_SH, 1, "BgExec");
 	if (bg)

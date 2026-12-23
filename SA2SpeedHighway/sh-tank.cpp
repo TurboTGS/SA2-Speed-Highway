@@ -1,4 +1,5 @@
 #include "pch.h"
+#include "sadx_link.h"
 
 //ALL THIS GIANT MESS FOR A STUPID TRASH THAT YOU CAN BREAK, WTF.
 
@@ -490,8 +491,8 @@ void TankDoIndexCollisionStuff(char nextAction, char v9, double v11, char index,
 		{
 			data->Index = index | 0x40;
 			data->Action = 4;
-			/*sub_4CAF80(v21, a2, v23, 1.0);
-			sub_477D90(data->Rotation.z, &data->Position);*/
+			/*sub_4CAF80(v21, a2, v23, 1.0);*/
+			KnuxTakePiece(data->Rotation.z, &data->Position); // 0x61A687
 
 			if ((data->Index & 1) != 0)
 			{
@@ -608,7 +609,7 @@ void __cdecl OTanka(ObjectMaster* obj)
 			LoadChildObject(LoadObj_Data1, execTankBody, obj);
 			rotZ = data->Rotation.z;
 			data->Scale.x = 1.0;
-			//KnuxEmeraldStuff(rotZ, &data->Position);
+			KnuxEmeraldStuff(rotZ, &data->Position); // 0x61A56F
 			break;
 		case 1:
 
@@ -629,12 +630,12 @@ void __cdecl OTanka(ObjectMaster* obj)
 			}
 			AddToCollisionList(obj);
 
-			//KnuxEmeraldStuff(data->Rotation.z, &data->Position);
+			KnuxEmeraldStuff(data->Rotation.z, &data->Position); // 0x61A5E5
 
 			break;
 		case 2:
 			v8 = &data->Position.x;
-			//KnuxEmeraldStuff(data->Rotation.z, &data->Position);
+			KnuxEmeraldStuff(data->Rotation.z, &data->Position); // 0x61A603
 			v9 = data->Index;
 			if ((v9 & 8) != 0)
 			{
@@ -704,7 +705,7 @@ void __cdecl OTanka(ObjectMaster* obj)
 			Load_Brokenmodels(obj);
 			data->Rotation.y -= v19;
 			AddToCollisionList(obj);
-			//KnuxEmeraldStuff(data->Rotation.z, &data->Position);
+			KnuxEmeraldStuff(data->Rotation.z, &data->Position); // 0x61A841
 			break;
 		case 4:
 			AddToCollisionList(obj);
