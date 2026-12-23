@@ -127,11 +127,12 @@ void SH_StartActTasks(int act)
 {
 	++actStarts;
 	tasksAct = -1;
-	if (!usePorts)
+	if (!Ports())
 		return;
 	// SADX stage 4 (Speed Highway): its act tasks. For Knuckles' act 2 that
 	// is his hunt (knuckles_pick_pieces 0x475840, the radar) and the hint
-	// stage for Tikal. SA2 deletes them with the level's objects.
+	// stage for Tikal; for Sonic's act 0, the view widening with his speed
+	// (sonic.exe 0x610100). SA2 deletes them with the level's objects.
 	ObjectMaster* tasks[8];
 	const int n = api->LoadActTasks(LevelIDs_SpeedHighway, act, tasks, 8);
 	tasksAct = act;
@@ -140,7 +141,7 @@ void SH_StartActTasks(int act)
 
 void SH_OnFrame()
 {
-	if (!usePorts || !g_speedHighwayActive || tasksAct < 0)
+	if (!Ports() || !g_speedHighwayActive || tasksAct < 0)
 		return;
 	if (GameState == 9 || GameState == 12 || GameState == 13)
 	{
