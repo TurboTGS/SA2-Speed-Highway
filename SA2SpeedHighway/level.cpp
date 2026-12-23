@@ -369,9 +369,11 @@ void SpeedHighway_Revert()
 	g_speedHighwayActive = false;
 }
 
-// Files that replace stock Radical Highway data (in stage14\, mirroring gd_PC).
+// Files that replace stock Radical Highway data (in stage14\, mirroring gd_PC;
+// MessageK\ is the keyboard's mission text, made by SADX Levels' install).
 static const char* const stage14Files[] = {
 	"Message\\missione.prs",
+	"MessageK\\missione.prs",
 	"MLT\\se_ac_rh\\5.csb",
 	"MLT\\se_ac_rh\\6.csb",
 };
@@ -385,7 +387,8 @@ void SpeedHighway_ApplyStandalone(const char* modPath)
 	{
 		const std::string game = std::string("resource\\gd_PC\\") + file;
 		const std::string mod = std::string(modPath) + "\\stage14\\" + file;
-		HelperFunctionsGlobal.ReplaceFile(game.c_str(), mod.c_str());
+		if (GetFileAttributesA(mod.c_str()) != INVALID_FILE_ATTRIBUTES)
+			HelperFunctionsGlobal.ReplaceFile(game.c_str(), mod.c_str());
 	}
 }
 

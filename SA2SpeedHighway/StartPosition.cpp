@@ -96,7 +96,7 @@ void SetLevelPosAndRot(int playerID) {
 		pos.x += 10;
 
 	if (!CheckpointXBits()) {
-		MovePlayersToStartPos(pos, rot);
+		MovePlayerToStartPos(playerID, pos, rot);
 	}
 
 	return;

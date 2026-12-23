@@ -444,20 +444,18 @@ void __cdecl StartPosManager(ObjectMaster* obj)
 }
 
 
-void MovePlayersToStartPos(NJS_VECTOR Pos, int yrot)
+// One player (SetLevelPosAndRot runs for each with his own place: moving every
+// player on each call gave each player two PLAYERTP tasks in 2P, at both places,
+// each pulling him back from the other's).
+void MovePlayerToStartPos(int player, NJS_VECTOR Pos, int yrot)
 {
-	for (int i = 0; i < MAXPLAYERS; ++i)
+	if (player >= 0 && player < MAXPLAYERS && MainCharObj1[player])
 	{
-		if (MainCharObj1[i])
-		{
-			EntityData1* data = LoadObject(1, "PLAYERTP", StartPosManager, LoadObj_Data1)->Data1.Entity;
-			data->Index = i;
-			data->Position = Pos;
-			data->Rotation.y = yrot;
-		}
+		EntityData1* data = LoadObject(1, "PLAYERTP", StartPosManager, LoadObj_Data1)->Data1.Entity;
+		data->Index = player;
+		data->Position = Pos;
+		data->Rotation.y = yrot;
 	}
-
-	return;
 }
 
 NJS_OBJECT* DynCol_AddFromObject(ObjectMaster* obj, NJS_OBJECT* object, NJS_VECTOR* position, Angle rotY, int flags)

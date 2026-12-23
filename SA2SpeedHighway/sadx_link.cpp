@@ -168,12 +168,19 @@ void KnuxTakePiece(int id, NJS_VECTOR* pos)
 }
 
 // KnucklesStartArray (0x90AEA0): { 4, 2, { -230, 150, -1740 }, 0x4000 }.
+// 2P (SADX has none): player 1 there, player 2 10 to the side (+x, as
+// SetLevelPosAndRot puts him), facing the same way, as SA2's 2P starts stand
+// side by side; the 2P intro poses them there too (SA2's Knuckles2PIntroArray
+// entries are the 2P starts).
 static const NJS_VECTOR kKnucklesStart = { -230.0f, 150.0f, -1740.0f };
 static const int kKnucklesStartAng = 0x4000;
 static const StartPosition sh_knuckles_startpos = { LevelIDs_RadicalHighway, kKnucklesStartAng, kKnucklesStartAng, kKnucklesStartAng,
-	{ -230.0f, 150.0f, -1740.0f }, { -230.0f, 150.0f, -1745.0f }, { -230.0f, 150.0f, -1735.0f } };
+	{ -230.0f, 150.0f, -1740.0f }, { -230.0f, 150.0f, -1740.0f }, { -220.0f, 150.0f, -1740.0f } };
+static const LevelEndPosition sh_knuckles_2pintro = { LevelIDs_RadicalHighway, kKnucklesStartAng, kKnucklesStartAng, 0,
+	{ -230.0f, 150.0f, -1740.0f }, { -220.0f, 150.0f, -1740.0f } };
 
 const StartPosition* SpeedHighway_KnucklesStartPos() { return &sh_knuckles_startpos; }
+const LevelEndPosition* SpeedHighway_Knuckles2PIntro() { return &sh_knuckles_2pintro; }
 
 bool SH_KnucklesStart(NJS_VECTOR* pos, int* rotY)
 {

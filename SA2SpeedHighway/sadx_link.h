@@ -32,6 +32,8 @@ void SH_OnFrame();
 void KnuxEmeraldStuff(int id, NJS_VECTOR *pos);
 void KnuxTakePiece(int id, NJS_VECTOR *pos);
 
-// Knuckles' start (SADX KnucklesStartArray 0x90AEA0: stage 4 act 2).
+// Knuckles' start (SADX KnucklesStartArray 0x90AEA0: stage 4 act 2), and the
+// 2P Treasure Hunt's intro poses there.
 const StartPosition *SpeedHighway_KnucklesStartPos();
+const LevelEndPosition *SpeedHighway_Knuckles2PIntro();
 bool SH_KnucklesStart(NJS_VECTOR *pos, int *rotY);

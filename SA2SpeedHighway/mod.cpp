@@ -13,6 +13,7 @@ HelperFunctions HelperFunctionsGlobal;
 // Radical Highway for good (applied on the first frame).
 static std::string modFolder;
 static std::string stage14Folder;
+static std::string stage14kFolder; // Knuckles' (SADX Levels' install makes it)
 static bool registeredWith2P = false;
 static bool checkedStandalone = false;
 
@@ -75,15 +76,21 @@ extern "C"
 		registeredWith2P = api->AddStage(&d) != 0;
 
 		// Knuckles' Speed Highway (SADX: act 2 only, find the three Master
-		// Emerald pieces): 1P only, from the Custom page. Mission 1: the hunt
-		// (the third piece clears it).
+		// Emerald pieces): the 1P Custom page (mission 1: the hunt, the third
+		// piece clears it) and 2P Treasure Hunt (SA2's 2P rules: two pieces
+		// win). Its own files: Knuckles' mission text and title card (made by
+		// SADX Levels' install from the user's SA2), with the MLT banks; the
+		// Sonic stage's files without them.
 		SA2TP_StageDesc k = d;
 		k.id = "Sora.SpeedHighway.Knuckles";
 		k.name = "Speed Highway (Knuckles)";
-		k.modes = 0;
+		k.modes = SA2TP_MODE_HUNT;
 		k.activate = ActivateKnuckles;
 		k.deactivate = DeactivateKnuckles;
+		if (GetFileAttributesA(stage14kFolder.c_str()) != INVALID_FILE_ATTRIBUTES)
+			k.filesDir = stage14kFolder.c_str();
 		k.startPosition = SpeedHighway_KnucklesStartPos();
+		k.intro2P = SpeedHighway_Knuckles2PIntro();
 		k.character = Characters_Knuckles;
 		k.missions = 1;
 		for (int k2 = 0; k2 < 4; ++k2)
@@ -103,6 +110,7 @@ extern "C"
 		HelperFunctionsGlobal = helperFunctions;
 		modFolder = path;
 		stage14Folder = modFolder + "\\stage14";
+		stage14kFolder = modFolder + "\\stage14k";
 
 		SpeedHighway_SaveStock();
 		Init_Sonic();
